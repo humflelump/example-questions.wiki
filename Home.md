@@ -74,3 +74,62 @@ Simulated DB Error
 Simulated DB Error
 */
 ```
+
+# Solution
+
+```js
+class QueryBatcher<ReturnType> {
+  private getValues: (keys: string[]) => Promise<ReturnType[]>;
+
+  private millisecondsTimeout: number;
+
+  private requestedKeys = new Set<string>();
+
+  private promiseMap: Record<
+    string,
+    { resolve: (val: ReturnType) => void; reject: (err: Error) => void }[]
+  > = {};
+
+  constructor(getValues: (keys: string[]) => Promise<ReturnType[]>, millisecondsTimeout: number) {
+    this.getValues = getValues;
+    this.millisecondsTimeout = millisecondsTimeout;
+  }
+
+  private getPromises(key: string) {
+    return this.promiseMap[key] || [];
+  }
+
+  public async getValue(key: string): Promise<ReturnType> {
+    if (this.requestedKeys.size === 0) {
+      setTimeout(async () => {
+        const keysClone = [...this.requestedKeys];
+        this.requestedKeys.clear();
+        try {
+          const values = await this.getValues(keysClone);
+          for (let i = 0; i < keysClone.length; i += 1) {
+            const promiseObjects = this.getPromises(keysClone[i]);
+            for (const promiseObj of promiseObjects) {
+              promiseObj.resolve(values[i]);
+            }
+          }
+        } catch (e) {
+          for (const key of keysClone) {
+            for (const promiseObj of this.getPromises(key)) {
+              promiseObj.reject(e);
+            }
+          }
+        }
+        for (const key of keysClone) {
+          delete this.promiseMap[key];
+          this.requestedKeys.delete(key);
+        }
+      }, this.millisecondsTimeout);
+    }
+    return new Promise((resolve, reject) => {
+      this.requestedKeys.add(key);
+      this.promiseMap[key] ||= [];
+      this.promiseMap[key].push({ resolve, reject });
+    });
+  }
+}
+```
