@@ -87,13 +87,21 @@ The sum of 1 + 2 + 3 = 6, but since the inputs were re-ordered, there were no ca
 class LookupTree {
   private map = new Map<any, any>();
 
+  private hasValue = false;
+
+  private value: any = null;
+
   private getValueHelper(path: any, i: number): { value: any; success: boolean } {
     const key = path[i];
-    if (Number.isNaN(key)) { // NaN !== NaN
+    if (Number.isNaN(key)) {
       return { value: undefined, success: false };
     }
     if (i >= path.length) {
-      return { value: this.map.get(key), success: this.map.has(key) };
+      if (this.hasValue) {
+        return { value: this.value, success: true };
+      } else {
+        return { value: undefined, success: false };
+      }
     } else {
       if (this.map.has(key)) {
         return this.map.get(key).getValueHelper(path, i + 1);
@@ -107,10 +115,11 @@ class LookupTree {
     return this.getValueHelper(path, 0);
   }
 
-  private setValueHelper(path: any[], i: number, value: any) {
+  public setValueHelper(path: any[], i: number, value: any) {
     const key = path[i];
     if (i >= path.length) {
-      this.map.set(key, value);
+      this.value = value;
+      this.hasValue = true;
     } else {
       if (!this.map.has(key)) {
         this.map.set(key, new LookupTree());
