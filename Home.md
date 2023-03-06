@@ -138,7 +138,7 @@ class QueryBatcher<ReturnType> {
 
 I think it is fairly applicable to the type of work devs frequently do. A common task I do is some sort of manipulation of async functions. For example batching requests, queuing requests, memoizing requests, etc. It is usually some of the more challenging code I have to write for day-to-day work.
 
-It can be framed as an open-ended question: "Given that you have many requests slowing the DB, what can you do about it". The applicant could give answers like batch the requests, throttle the requests, or use a different DB solution.
+It can be framed as an open-ended question: "Given that you have many requests slowing the DB, what can you do about it". The applicant could give answers like batch the requests, throttle/queue the requests, or use a different DB solution.
 
 It's easy to make subtle errors in the code, so you will likely see how the applicant responds to debugging.
 
@@ -148,4 +148,4 @@ A good applicant should be able to complete the task in a reasonable amount of t
 
 # Tests
 
-The requirements did not specify the preferred way to present the tests, so I just used good ol' console.log within the [playground](https://leetcode.com/playground/PeDfC2nM)
+The requirements did not specify the preferred way to present the tests, so I just used good ol' console.log within the [playground](https://leetcode.com/playground/PeDfC2nM).
