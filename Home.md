@@ -1,3 +1,7 @@
+# Code Playground
+
+https://leetcode.com/playground/PeDfC2nM
+
 # Description
 You have written server code getting key-value pairs out of a relational database. As your app scales, you notice that database is getting slowed down by the throughput of requests. You also notice that the pre-request load on the database stays relatively constant per query, even if you ask for multiple keys at the same.
 
