@@ -82,3 +82,60 @@ The sum of 1 + 2 + 3 = 6, but since the inputs were re-ordered, there were no ca
 */
 ```
 
+# Solution
+```js
+class LookupTree {
+  private map = new Map<any, any>();
+
+  private getValueHelper(path: any, i: number): { value: any; success: boolean } {
+    const key = path[i];
+    if (Number.isNaN(key)) { // NaN !== NaN
+      return { value: undefined, success: false };
+    }
+    if (i >= path.length) {
+      return { value: this.map.get(key), success: this.map.has(key) };
+    } else {
+      if (this.map.has(key)) {
+        return this.map.get(key).getValueHelper(path, i + 1);
+      } else {
+        return { value: undefined, success: false };
+      }
+    }
+  }
+
+  public getValue(path: any[]) {
+    return this.getValueHelper(path, 0);
+  }
+
+  public setValueHelper(path: any[], i: number, value: any) {
+    const key = path[i];
+    if (i >= path.length) {
+      this.map.set(key, value);
+    } else {
+      if (!this.map.has(key)) {
+        this.map.set(key, new LookupTree());
+      }
+      return this.map.get(key).setValueHelper(path, i + 1, value);
+    }
+  }
+
+  public setValue(path: any[], value: any) {
+    return this.setValueHelper(path, 0, value);
+  }
+}
+
+function memoize<F extends (...params: any[]) => any>(func: F): F {
+  const tree = new LookupTree();
+  const newFunction = (...params: any[]) => {
+    const cache = tree.getValue(params);
+    if (cache.success) {
+      return cache.value;
+    }
+    const result = func(...params);
+    tree.setValue(params, result);
+    return result;
+  };
+  return newFunction as F;
+}
+```
+
