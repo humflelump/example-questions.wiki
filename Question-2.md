@@ -107,7 +107,7 @@ class LookupTree {
     return this.getValueHelper(path, 0);
   }
 
-  public setValueHelper(path: any[], i: number, value: any) {
+  private setValueHelper(path: any[], i: number, value: any) {
     const key = path[i];
     if (i >= path.length) {
       this.map.set(key, value);
