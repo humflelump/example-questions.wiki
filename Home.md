@@ -37,22 +37,22 @@ async function getValues(keys) {
 
 const queryBatcher = new QueryBatcher(getValues, 50);
 
-queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' as ${elapsedTime()}`));
-queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' as ${elapsedTime()}`));
+queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' at ${elapsedTime()}`));
+queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' at ${elapsedTime()}`));
 setTimeout(() => {
-  queryBatcher.getValue('b').then(result => console.log(`'b' -> '${result}' as ${elapsedTime()}`));
+  queryBatcher.getValue('b').then(result => console.log(`'b' -> '${result}' at ${elapsedTime()}`));
 }, 25)
 setTimeout(() => {
-  queryBatcher.getValue('c').then(result => console.log(`'c' -> '${result}' as ${elapsedTime()}`));
+  queryBatcher.getValue('c').then(result => console.log(`'c' -> '${result}' at ${elapsedTime()}`));
 }, 200)
 
 /** Output (note that real times may be off by a few ms)
 queried a,b at 50
-'a' -> 'a!' as 150
-'a' -> 'a!' as 150
-'b' -> 'b!' as 150
+'a' -> 'a!' at 150
+'a' -> 'a!' at 150
+'b' -> 'b!' at 150
 queried c at 250
-'c' -> 'c!' as 350
+'c' -> 'c!' at 350
 */
 ```
 
