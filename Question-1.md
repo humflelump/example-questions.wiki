@@ -150,4 +150,4 @@ class QueryBatcher<ReturnType> {
 
 # Tests
 
-The tests are in the [playground](https://leetcode.com/playground/PeDfC2nM).
+All tests are included in the [playground](https://leetcode.com/playground/PeDfC2nM).
