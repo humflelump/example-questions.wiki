@@ -8,10 +8,9 @@ Write a function that accepts any function as input and return a memoized versio
 
 A memoized function is a function that will not be recomputed if the same inputs were passed in previously. It will instead return a cached value.
 
-Note that the function could accept any number of inputs. And those inputs could be anything. To determine if passed value is equal to a previous value, you should use `===` equality check.
+Note that the function could accept any number of inputs. And those inputs could be anything. To determine if a passed value is equal to a previous value, you should use `===` equality check.
 
 ### Example 1
-
 ```js
 let callCount = 0;
 const add = memoize(function (a, b) {
@@ -49,7 +48,8 @@ console.log(callCount);
 [ 1, 2, 3, 4 ]
 2
 Explanation
-It may look like it the callCount should equal 1. However, since the second arrays do not === the first arrays passed in, it results in a cache miss.
+It may look like it the callCount should equal 1. 
+However, since the second arrays do not === the first arrays passed in, it results in a cache miss.
 */
 ```
 
@@ -77,7 +77,7 @@ console.log(callCount);
 6
 3
 Explanation
-The sum of of no numbers is zero. There was one cache hit so the callCount was 1.
+The sum of nothing is zero. There was one cache hit so the callCount was 1.
 The sum of 1 + 2 + 3 = 6, but since the inputs were re-ordered, there were no cache hits and the callCount was 3
 */
 ```
@@ -141,7 +141,7 @@ function memoize<F extends (...params: any[]) => any>(func: F): F {
 
 # Why A Good Question
 
-- Memoization is an extremely relevant topic in web development. It's something all web developers should understand well.
+- Memoization is an extremely relevant topic in JS development. It's something all JS developers should understand well.
 - It tests the applicant's understanding of reference equality. For example, they might be tempted to JSON.stringify() the inputs.
 - It tests the applicant's understanding of typescript. They will need some knowledge of generics to fully solve it.
 - It requires some understanding of higher order functions, something that is very common in JS.
