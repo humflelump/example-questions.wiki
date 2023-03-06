@@ -139,3 +139,13 @@ function memoize<F extends (...params: any[]) => any>(func: F): F {
 }
 ```
 
+# Why A Good Question
+
+- Memoization is an extremely relevant topic in web development. It's something all web developers should understand well.
+- It tests the applicant's understanding of reference equality. For example, they might be tempted to JSON.stringify() the inputs.
+- It tests the applicant's understanding of typescript. They will need some knowledge of generics to fully solve it.
+- It requires some understanding of higher order functions, something that is very common in JS.
+- It tests the applicant's algorithmic skill (without being a typical LeetCode style question). They can implement naively with a list of lists. Or they can implement it more optimally with a tree structure.
+- The question can be simplified or extended. For example, you can assume only one input for a simpler version of the question. It can be made more complex by imposing a limit on the cache size (for example LRU Cache).
+- Leads to followup questions on memory management. And can lead to an advanced discussion on the role WeakMaps could play in the implementation.
+- Could be solved by a qualified applicant in a reasonable amount of time.
