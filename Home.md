@@ -64,6 +64,7 @@ const queryBatcher = new QueryBatcher(getValues, 50);
 
 queryBatcher.getValue('a').catch(err => console.log(err.message));
 queryBatcher.getValue('b').catch(err => console.log(err.message));
+
 /** Output
 Simulated DB Error
 Simulated DB Error
