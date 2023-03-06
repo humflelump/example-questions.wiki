@@ -145,3 +145,7 @@ It's easy to make subtle errors in the code, so you will likely see how the appl
 It's a good test of typescript since it requires some understanding of generic types.
 
 A good applicant should be able to complete the task in a reasonable amount of time. 
+
+# Tests
+
+The requirements did not specify the preferred way to present the tests, so I just used good ol' console.log within the [playground](https://leetcode.com/playground/PeDfC2nM)
