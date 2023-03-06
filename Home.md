@@ -51,3 +51,21 @@ queried c at 250
 'c' -> 'c!' as 350
 */
 ```
+
+### Example 2
+
+```js
+async function getValues(keys) {
+  throw Error('Simulated DB Error')
+  return keys.map(key => `${key}!`);
+}
+
+const queryBatcher = new QueryBatcher(getValues, 50);
+
+queryBatcher.getValue('a').catch(err => console.log(err.message));
+queryBatcher.getValue('b').catch(err => console.log(err.message));
+/** Output
+Simulated DB Error
+Simulated DB Error
+*/
+```
