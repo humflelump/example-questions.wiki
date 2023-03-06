@@ -158,3 +158,7 @@ function memoize<F extends (...params: any[]) => any>(func: F): F {
 - The question can be simplified or extended. For example, you can assume only one input for a simpler version of the question. It can be made more complex by imposing a limit on the cache size (for example LRU Cache).
 - Leads to followup questions on memory management. And can lead to an advanced discussion on the role WeakMaps could play in the implementation. And an opportunity to nerd out about how NaN !== NaN.
 - Could be solved by a qualified applicant in a reasonable amount of time.
+
+# Tests
+
+All tests are included in the [playground](https://leetcode.com/playground/62WznQfG).
