@@ -3,14 +3,14 @@
 https://leetcode.com/playground/PeDfC2nM
 
 # Description
-You have written server code getting key-value pairs out of a relational database. As your app scales, you notice that database is getting slowed down by the throughput of requests. You also notice that the pre-request load on the database stays relatively constant per query, even if you ask for multiple keys at the same.
+You have written server code which gets key-value pairs out of a relational database. As your app scales, you notice that database is getting slowed down by the throughput of requests. You also notice that the load on the database stays relatively constant per query, even if you ask for multiple keys at the same.
 
 Write a generic JS/TS class that handles batching of requests. The batching algorithm should work by waiting X milliseconds after the first request was made, then fire off a single request containing all the keys that were requested since then.
 
 For example, if X=50ms and a request was made at t=10ms, t=20ms, and t=65ms, one query containing two keys should be made t=60ms, and a second query containing a single key should be made at t=115ms. If X=100ms, a single query containing 3 keys should be made at t=110ms.
 
 The constructor of this class should take two inputs:
-- an async function that accepts an array of keys (strings) and returns an array of values (of no specific type but should all be the same type)
+- an async function that accepts an array of keys (strings) and returns an array of values (should always be the same type)
 - a positive integer X, representing how many milliseconds to wait after the first request before sending a batched request.
 
 the class should have this interface:
@@ -20,7 +20,7 @@ class QueryBatcher {
     public async getValue(key)
 }
 ```
-Notice that for ease of use, this batching process is left as an implementation detail. The method getValue accepts a single key and returns a single value.
+Notice that for ease of use, this batching process is left as an implementation detail. The method getValue accepts a single key and returns a single value. That way you don't have to make any major changes to the existing code.
 
 ### Example 1
 ```js
@@ -53,6 +53,9 @@ queried a,b at 50
 'b' -> 'b!' at 150
 queried c at 250
 'c' -> 'c!' at 350
+Explanation
+The first 3 queries are batched and sent off at t=50ms. The results come back at t=150ms. 
+The final query is sent at t=250ms. The result came back at t=250ms.
 */
 ```
 
@@ -72,6 +75,8 @@ queryBatcher.getValue('b').catch(err => console.log(err.message));
 /** Output
 Simulated DB Error
 Simulated DB Error
+Explanation
+Both getValue calls return a reference to the same error object.
 */
 ```
 
