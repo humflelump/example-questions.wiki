@@ -1,0 +1,53 @@
+# Description
+You have written server code getting key-value pairs out of a relational database. As your app scales, you notice that database is getting slowed down by the throughput of requests. You also notice that the pre-request load on the database stays relatively constant per query, even if you ask for multiple keys at the same.
+
+Write a generic JS/TS class that handles batching of requests. The batching algorithm should work by waiting X milliseconds after the first request was made, then fire off a single request containing all the keys that were requested since then.
+
+For example, if X=50ms and a request was made at t=10ms, t=20ms, and t=65ms, one query containing two keys should be made t=60ms, and a second query containing a single key should be made at t=115ms. If X=100ms, a single query containing 3 keys should be made at t=110ms.
+
+The constructor of this class should take two inputs:
+- an async function that accepts an array of keys (strings) and returns an array of values (of no specific type but should all be the same type)
+- a positive integer X, representing how many milliseconds to wait after the first request before sending a batched request.
+
+the class should have this interface:
+```js
+class QueryBatcher {
+    constructor(getValues, millisecondsTimeout)
+    public async getValue(key)
+}
+```
+Notice that for ease of use, this batching process is left as an implementation detail. The method getValue accepts a single key and returns a single value.
+
+### Example 1
+```js
+let startTime = Date.now();
+function elapsedTime() {
+  return Date.now() - startTime;
+}
+
+async function getValues(keys) {
+  console.log(`queried ${keys} at ${elapsedTime()}`);
+  await new Promise(res => setTimeout(res, 100));
+  return keys.map(key => `${key}!`);
+}
+
+const queryBatcher = new QueryBatcher(getValues, 50);
+
+queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' as ${elapsedTime()}`));
+queryBatcher.getValue('a').then(result => console.log(`'a' -> '${result}' as ${elapsedTime()}`));
+setTimeout(() => {
+  queryBatcher.getValue('b').then(result => console.log(`'b' -> '${result}' as ${elapsedTime()}`));
+}, 25)
+setTimeout(() => {
+  queryBatcher.getValue('c').then(result => console.log(`'c' -> '${result}' as ${elapsedTime()}`));
+}, 200)
+
+/** Output (note that real times may be off by a few ms)
+queried a,b at 50
+'a' -> 'a!' as 150
+'a' -> 'a!' as 150
+'b' -> 'b!' as 150
+queried c at 250
+'c' -> 'c!' as 350
+*/
+```
